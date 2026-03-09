@@ -1,0 +1,42 @@
+export class MesaModel
+{
+idmesa : number;
+codigo_mesa : string;
+codigo_verificacion : string;
+id_departamento : number;
+id_distrito : number;
+id_localidad : number;
+id_pais : number;
+id_provincia : number;
+id_recinto : number;
+id_zona : number;
+inscritos_habilitados : number;
+nombre_departamento : string;
+nombre_distrito : string;
+nombre_localidad : string;
+nombre_pais : string;
+nombre_provincia : string;
+nombre_recinto : string;
+nombre_zona : string;
+numero_mesa : number;
+constructor() {
+this.idmesa = 0;
+this.codigo_mesa = '';
+this.codigo_verificacion = '';
+this.id_departamento = 0;
+this.id_distrito = 0;
+this.id_localidad = 0;
+this.id_pais = 0;
+this.id_provincia = 0;
+this.id_recinto = 0;
+this.id_zona = 0;
+this.inscritos_habilitados = 0;
+this.nombre_departamento = '';
+this.nombre_distrito = '';
+this.nombre_localidad = '';
+this.nombre_pais = '';
+this.nombre_provincia = '';
+this.nombre_recinto = '';
+this.nombre_zona = '';
+this.numero_mesa = 0;
+}}

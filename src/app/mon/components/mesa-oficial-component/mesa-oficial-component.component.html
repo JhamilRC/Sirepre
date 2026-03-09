@@ -1,0 +1,89 @@
+<!-- src/app/mesa-detalle/mesa-detalle.component.html -->
+
+<div class="w-full grid grid-cols-1 gap-1">
+  <!-- Card 1 -->
+  <div class="card w-full bg-base-100 shadow-lg">
+    <div class="card-body p-4">
+      <dl class="grid grid-cols-3 gap-4">
+        <!-- Columna 1 -->
+        <div>
+          <dt class="text-sm font-semibold">Nom Reci</dt>
+          <dd class="mt-1 text-sm break-words whitespace-normal">
+            {{ mesa()?.nomreci }}
+          </dd>
+        </div>
+        <!-- Columna 2 -->
+        <div>
+          <dt class="text-sm font-semibold">Num Mesa</dt>
+          <dd class="mt-1 text-sm">
+            {{ mesa()?.numeromesa }}
+          </dd>
+        </div>
+        <!-- Columna 3 -->
+        <div>
+          <dt class="text-sm font-semibold">Código Mesa</dt>
+          <dd class="mt-1 text-sm">
+            {{ mesa()?.codigomesa }}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card w-full bg-base-100 shadow-lg">
+    <div class="card-body p-4">
+      <dl class="grid grid-cols-3 gap-4">
+        <!-- Columna 1 -->
+        <div>
+          <dt class="text-sm font-semibold">nomprov</dt>
+          <dd class="mt-1 text-sm break-words whitespace-normal">
+            {{ mesa()?.nomprov }}
+          </dd>
+        </div>
+        <!-- Columna 2 -->
+        <div>
+          <dt class="text-sm font-semibold">nommun</dt>
+          <dd class="mt-1 text-sm">
+            {{ mesa()?.nommun }}
+          </dd>
+        </div>
+        <!-- Columna 3 -->
+        <div>
+          <dt class="text-sm font-semibold">nomzona</dt>
+          <dd class="mt-1 text-sm">
+            {{ mesa()?.nomzona }}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <!-- <div class="card w-full bg-base-100 shadow-lg">
+    <div class="card-body p-4">
+      <dl class="grid grid-cols-1 gap-3">
+        <div>
+          <dt class="text-sm font-semibold">Nom Prov</dt>
+          <dd class="mt-1 text-sm break-words whitespace-normal">
+            {{ mesa()?.nomprov }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Nom Mun</dt>
+          <dd class="mt-1 text-sm break-words whitespace-normal">
+            {{ mesa()?.nommun }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold">Nom Zona</dt>
+          <dd class="mt-1 text-sm break-words whitespace-normal">
+            {{ mesa()?.nomzona }}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div> -->
+
+
+</div>

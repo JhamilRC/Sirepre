@@ -1,0 +1,117 @@
+<div class="navbar bg-base-200  shadow-sm">
+  @if ( authService.getRol()==='adm' ) {
+  <div class="navbar-start">
+
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li>
+          <a routerLink="/mon/reporte/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Reporte
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/reporteporoperador/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Por operador
+          </a>
+        </li>
+
+      </ul>
+    </div>
+    <a routerLink="/" class="btn btn-ghost text-xl font-montserrat">
+      <span class="text-secondary">| Monitoreo</span>
+
+
+    </a>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li>
+        <a routerLink="/mon/reporte/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Reporte
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/reporteporoperador/" class="btn btn-ghost" routerLinkActive="text-secondary">
+           Por operador
+        </a>
+      </li>
+
+    </ul>
+  </div>
+  }
+
+    @if ( authService.getRol()==='mon' ) {
+  <div class="navbar-start">
+
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li>
+          <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Check List
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Mesas
+          </a>
+        </li>
+
+      </ul>
+    </div>
+    <a routerLink="/" class="btn btn-ghost text-xl font-montserrat">
+
+      <span class="text-secondary">| Casa de Oración</span>
+
+
+    </a>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li>
+        <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Check List
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Mesas
+        </a>
+      </li>
+    </ul>
+  </div>
+  }
+  <div class="navbar-end gap-4">
+
+    <!--  -->
+
+    @if ( authService.authStatus() === 'authenticated' ) {
+    <button class="btn btn-ghost">
+      {{ authService.user()?.fullName }}
+    </button>
+    <button routerLink="/auth/login" class="btn btn-secondary" class="btn btn-sm btn-error" (click)="authService.logout()">
+      Salir
+    </button>
+    }
+    <!--  -->
+    @else if ( authService.authStatus() === 'not-authenticated' ) {
+    <a routerLink="/auth/login" class="btn btn-secondary">Login</a>
+    }
+    <!--  -->
+    @else {
+    <a class="btn btn-ghost">...</a>
+    }
+  </div>
+
+</div>

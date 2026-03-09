@@ -1,0 +1,235 @@
+<div class="navbar bg-base-200  shadow-sm">
+  <!-- NAVBAR ROL DE ADMIN -->
+  @if ( authService.getRol()==='adm' ) {
+  <div class="navbar-start">
+
+
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li>
+          <a routerLink="/mon/reporte/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Reporte
+          </a>
+        </li>
+        <li>
+          <a routerLink="/security/rol" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Roles
+          </a>
+        </li>
+        <li>
+          <a routerLink="/security/sistema" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Sistemas
+          </a>
+        </li>
+        <li>
+          <a routerLink="/security/usuario" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Usuarios
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/mon/reporteporoperador/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Por operador
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/reporteverificacion/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Asistencia
+          </a>
+        </li>
+      </ul>
+    </div>
+
+
+    <div class="dropdown mb-5">
+      <div tabindex="0" role="button" class="btn m-1">
+        Temas
+        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+          xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+          <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+        </svg>
+      </div>
+      <ul tabindex="0" class="dropdown-content bg-base-300 rounded-box z-1 w-52 p-2 shadow-2xl">
+        <li>
+          <input type="radio" name="theme-dropdown"
+            class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Default"
+            value="default" />
+        </li>
+        <li>
+          <input type="radio" name="theme-dropdown"
+            class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Corporativo"
+            value="corporate" />
+        </li>
+        <li>
+          <input type="radio" name="theme-dropdown"
+            class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Negocio"
+            value="business" />
+        </li>
+        <li>
+          <input type="radio" name="theme-dropdown"
+            class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Bosque"
+            value="forest" />
+        </li>
+        <li>
+          <input type="radio" name="theme-dropdown"
+            class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="bumblebee"
+            value="bumblebee" />
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li>
+        <a routerLink="/mon/reporte/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Reporte
+        </a>
+      </li>
+      <li>
+        <a routerLink="/security/rol" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Roles
+        </a>
+      </li>
+      <li>
+        <a routerLink="/security/sistema" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Sistemas
+        </a>
+      </li>
+      <li>
+        <a routerLink="/security/usuario" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Usuarios
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/mon/reporteporoperador/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Por operador
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/reporteverificacion/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Asitencia
+        </a>
+      </li>
+    </ul>
+  </div>
+  }
+  <!-- NAVBAR DE ROL MONITOREO -->
+  @if ( authService.getRol()==='mon' ) {
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li>
+          <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Check List
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Mesas
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/actualizarcontra/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Contraseña
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li>
+        <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Check List
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Mesas
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/actualizarcontra/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Contraseña
+        </a>
+      </li>
+    </ul>
+  </div>
+  }
+  <!-- NAVBAR DE ROL SEGURIDAD -->
+  @else if ( authService.getRol()==='seg' ) {
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li>
+          <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Check List
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+            Mesas
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1">
+      <li>
+        <a routerLink="/mon/checklist/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Check List
+        </a>
+      </li>
+      <li>
+        <a routerLink="/mon/mesas/" class="btn btn-ghost" routerLinkActive="text-secondary">
+          Mesas
+        </a>
+      </li>
+    </ul>
+  </div>
+  }
+  <div class="navbar-end gap-4">
+
+    <!--  -->
+
+    @if ( authService.authStatus() === 'authenticated' ) {
+    <button class="btn btn-ghost">
+      {{ authService.user()?.fullName }}
+    </button>
+    <button class="btn btn-sm btn-error" (click)="authService.logout()">
+      Salir
+    </button>
+    }
+    <!--  -->
+    @else if ( authService.authStatus() === 'not-authenticated' ) {
+    <a routerLink="/auth/login" class="btn btn-secondary">Login</a>
+    }
+    <!--  -->
+    @else {
+    <a class="btn btn-ghost">...</a>
+    }
+  </div>
+
+</div>

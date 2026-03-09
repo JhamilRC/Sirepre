@@ -1,0 +1,151 @@
+<div class="p-2 max-w-15xl mx-auto space-y-10">
+
+  <h2 class="text-3xl font-bold text-primary mb-6">🧾 Generar Informe</h2>
+
+  <!-- CABECERA -->
+  <form [formGroup]="informeForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-base-200 p-6 rounded-lg ">
+
+
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">De</span></label>
+      <select formControlName="idusuarioorigen" class="select  select-sm select-bordered w-full">
+        <option [ngValue]="null">Seleccione usuario</option>
+        <option *ngFor="let u of usuariosPara" [value]="u.idusuario">{{ u.nombreusuario }}</option>
+      </select>
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Para</span></label>
+      <select formControlName="idusuariodestino" class="select select-sm select-bordered w-full">
+        <option [ngValue]="null">Seleccione usuario</option>
+        <option *ngFor="let u of usuariosPara" [value]="u.idusuario">{{ u.nombreusuario }}</option>
+      </select>
+    </div>
+
+
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Informe de (Tipo Informe)</span></label>
+      <select formControlName="idtipoinforme" class="select select-sm select-bordered w-full">
+        <option [ngValue]="null">Seleccione tipo</option>
+        <option *ngFor="let t of Clasificador_tipoinforme" [value]="t.nombreestado">{{ t.nombreestado }}</option>
+      </select>
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Referencia</span></label>
+      <input type="text" formControlName="referencia" class="input input-sm input-bordered w-full">
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Fecha inicio</span></label>
+      <input type="date" formControlName="fechainicio" class="input input-sm input-bordered w-full">
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Fecha final</span></label>
+      <input type="date" formControlName="fechafinal" class="input input-sm input-bordered w-full">
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text font-semibold">Fecha presentación</span></label>
+      <input type="date" formControlName="fechapresentacion" class="input input-sm input-bordered w-full">
+    </div>
+
+    <div class="form-control md:col-span-2">
+      <label class="label"><span class="label-text font-semibold">Recomendaciones</span></label>
+      <textarea formControlName="recomendaciones" class="textarea textarea-bordered w-full" rows="3"></textarea>
+    </div>
+  </form>
+
+  <!-- DETALLE -->
+  <div class="border-t border-gray-300 pt-6">
+    <h3 class="text-2xl font-semibold mb-4">➕ Agregar Detalle</h3>
+
+    <form [formGroup]="detalleForm" (ngSubmit)="agregarDetalle()"
+      class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-base-200 p-6 rounded-lg shadow">
+
+      <div class="form-control">
+        <label class="label"><span class="label-text font-semibold">Área</span></label>
+        <select formControlName="idarea" class="select select-bordered w-full">
+          <option [ngValue]="null">Seleccione área</option>
+          <option *ngFor="let area of clasificador_area" [value]="area.idclasificador_estado">{{ area.nombreestado }}</option>
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text font-semibold">Número de camas</span></label>
+        <input type="text" formControlName="numerodecamas" class="input input-sm input-bordered w-full">
+      </div>
+
+      <div class="form-control md:col-span-2">
+        <label class="label"><span class="label-text font-semibold">Observaciones</span></label>
+        <textarea formControlName="observaciones" class="textarea textarea-sm textarea-bordered w-full"
+          rows="2"></textarea>
+      </div>
+
+      <div class="form-control md:col-span-2">
+        <label class="label"><span class="label-text font-semibold">Recomendaciones</span></label>
+        <textarea formControlName="recomendaciones" class="textarea textarea-sm textarea-bordered w-full"
+          rows="2"></textarea>
+      </div>
+
+      <div class="md:col-span-2">
+        <button type="submit" class="btn btn-primary w-full">Agregar Detalle</button>
+      </div>
+    </form>
+
+    <!-- TABLA DE DETALLES -->
+    <div *ngIf="detalles.length > 0" class="mt-6">
+      <h4 class="text-xl font-semibold mb-3">📋 Detalles agregados</h4>
+      <div class="overflow-x-auto">
+        <table class="table table-zebra w-full">
+          <thead>
+            <tr class="bg-primary text-white">
+              <th>#</th>
+              <th>Área</th>
+              <th>Camas</th>
+              <th>Observaciones</th>
+              <th>Recomendaciones</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of detalles; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ getAreaNombre(d.idarea) }}</td>
+              <td>{{ d.numerodecamas }}</td>
+              <td>{{ d.observaciones }}</td>
+              <td>{{ d.recomendaciones }}</td>
+              <td>
+                <button class="btn btn-error btn-sm" (click)="eliminarDetalle(i)">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="font-semibold mt-4 text-right">
+        Total camas: <span class="text-primary">{{ getTotalCamas() }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTÓN GUARDAR FINAL -->
+
+
+  <div class="flex justify-end">
+    <button (click)="guardarInforme()" [disabled]="loading" class="btn"
+      [ngClass]="isNuevo ? 'btn-success' : 'btn-primary'">
+
+      <span *ngIf="loading" class="loading loading-spinner loading-sm mr-2"></span>
+      {{ loading ? (isNuevo ? 'Guardando...' : 'Modificando...') : (isNuevo ? '💾 Guardar' : '✏️ Modificar') }}
+    </button>
+  </div>
+
+
+
+
+  <toast-mensaje-component></toast-mensaje-component>
+</div>

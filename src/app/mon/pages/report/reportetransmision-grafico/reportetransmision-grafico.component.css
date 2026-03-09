@@ -1,0 +1,11 @@
+.chart-wrapper {
+  height: calc(100vh - 120px); /* ajusta 120px según el alto de tus h1 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-wrapper canvas {
+  height: 100%; 
+  width: 100%;
+}

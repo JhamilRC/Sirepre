@@ -1,0 +1,51 @@
+export class PersonaModel
+{
+idpersona : number;
+paterno : string;
+materno : string;
+apesposo : string;
+nombres : string;
+docidentidad : string;
+lugarexpedicion : string;
+idestadocivil : number;
+codigo : string;
+fechanacimiento:Date = new Date();
+iddepartamento : number;
+idpaisnacionalidad : number;
+direccion : string;
+telefono : string;
+fax : string;
+celular : string;
+tipotelefono : string;
+operadormovil : string;
+casillapostal : string;
+correoelectronico : string;
+libretdeserviciomilitar : string;
+ididenticacion : number;
+idtipopersona : number;
+iditeminstitucion : number;
+constructor() {
+this.idpersona = 0;
+this.paterno = '';
+this.materno = '';
+this.apesposo = '';
+this.nombres = '';
+this.docidentidad = '';
+this.lugarexpedicion = '';
+this.idestadocivil = 0;
+this.codigo = '';
+this.iddepartamento = 0;
+this.idpaisnacionalidad = 0;
+this.direccion = '';
+this.telefono = '';
+this.fax = '';
+this.celular = '';
+this.tipotelefono = '';
+this.operadormovil = '';
+this.casillapostal = '';
+this.correoelectronico = '';
+this.libretdeserviciomilitar = '';
+this.ididenticacion = 0;
+this.idtipopersona = 0;
+this.iditeminstitucion = 0;
+}}

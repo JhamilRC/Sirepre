@@ -1,0 +1,92 @@
+<form>
+  <div id="print" class="print">
+
+      <div data-theme="light" class="p-4 sm:p-8 bg-gray-50 min-h-screen">
+
+          <div class="card bg-white shadow-lg p-6 sm:p-10 text-gray-800 max-w-4xl mx-auto rounded-lg border border-gray-200">
+              <div class="card-body p-0">
+
+                  <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-6 border-b-4 border-gray-400 pb-2 tracking-wide">
+                      INFORME
+                  </h1>
+
+                  <h2 class="text-xl font-bold mb-4 text-gray-700 border-l-4 border-gray-500 pl-3">Datos Generales</h2>
+                  <div class="grid grid-cols-1 gap-y-3 mb-6 p-4 bg-gray-100 rounded-md border border-gray-200">
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">PARA:</span>
+                          <span class="font-semibold text-gray-900">{{estados[0].para}}</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">DE:</span>
+                          <span class="font-semibold text-gray-900">{{estados[0].de}}</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">INFORME DE:</span>
+                          <span class="font-semibold text-gray-900">Control y seguimiento</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">REFERENCIA:</span>
+                          <span class="font-semibold text-gray-900">{{estados[0].referencia}}</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">LUGAR:</span>
+                          <span class="font-semibold text-gray-900">Santa Cruz de la Sierra</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">PERÍODO:</span>
+                          <span class="font-semibold text-gray-900">{{estados[0].fechainicio}} a {{estados[0].fechafinal}}</span>
+                      </p>
+                      <p class="font-medium text-base">
+                          <span class="text-gray-500 w-32 inline-block">PRESENTACIÓN:</span>
+                          <span class="font-semibold text-gray-900">{{estados[0].fechapresentacion}}</span>
+                      </p>
+                  </div>
+
+                  <div class="divider before:bg-gray-200 after:bg-gray-200 my-6"></div>
+
+                  <h2 class="text-xl font-bold mb-4 text-gray-700 border-l-4 border-gray-500 pl-3">Detalle por Responsable</h2>
+
+                  <div class="overflow-x-auto mb-8 border border-gray-300 rounded-lg shadow-inner">
+                      <table class="table w-full table-lg">
+                          <thead class="bg-gray-200 text-gray-700 uppercase tracking-wider">
+                              <tr>
+                                  <th class="py-3 px-4 text-left">TRIBU</th>
+                                  <th class="py-3 px-4 text-left">Nº DE CAMA</th>
+                                  <th class="py-3 px-4 text-left">OBSERVACIONES</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                             @for (item of listaDetalles.values();track item.idinformeseguimientodetalle)
+                             {
+                              <tr class="hover:bg-gray-100 transition-colors duration-150">
+                                  <td class="font-extrabold text-gray-800 w-1/6 py-3 px-4">{{item.nombreestado}}</td>
+                                  <td class="text-gray-600 w-1/6 py-3 px-4"><br><strong class="text-sm">{{item.numerodecamas}}</strong></td>
+                                  <td class="text-gray-600 py-3 px-4">{{item.observaciones}}</td>
+                              </tr>
+                            }
+                          </tbody>
+                      </table>
+                  </div>
+
+                  <div class="divider before:bg-gray-200 after:bg-gray-200 my-6"></div>
+
+                  <h2 class="text-xl font-bold mb-4 text-gray-700 border-l-4 border-gray-500 pl-3">Recomendaciones</h2>
+                  <ol class="list-decimal list-inside mb-8 space-y-2 text-gray-700 text-base p-4 bg-blue-50 border border-blue-200 rounded-md">
+                      <li><strong class="font-semibold text-gray-900">Manasés:</strong> No hubo incidentes, mantener la organización actual.</li>
+                      <li class="font-semibold text-blue-800"><strong class="font-semibold text-gray-900">Efraín:</strong> Recomendar encarecidamente a las familias asistir a las prédicas.</li>
+                      <li><strong class="font-semibold text-gray-900">Nuevo Pabellón:</strong> No hubo incidentes, mantener la organización actual.</li>
+                  </ol>
+
+                  <h2 class="text-xl font-bold mb-4 text-gray-700 border-l-4 border-gray-500 pl-3">Hermanas Colaboradoras</h2>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700 text-base p-4 bg-gray-100 rounded-md border border-gray-200">
+                      <li><strong class="text-gray-800">Manasés:</strong> Verónica Zapata, Tania Quispe</li>
+                      <li><strong class="text-gray-800">Efraín:</strong> Pastora Eldy Mercado, Tatiana Jiménez</li>
+                      <li><strong class="text-gray-800">Nuevo Pabellón:</strong> Pastora Angela Ponce, Mary Esther</li>
+                  </ul>
+
+              </div>
+          </div>
+      </div>
+
+  </div>
+</form>

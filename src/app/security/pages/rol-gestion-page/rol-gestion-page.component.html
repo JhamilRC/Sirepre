@@ -1,0 +1,66 @@
+
+
+<h1 class="">
+  {{ rolModel.nombrerol || 'Nuevo Rol' }}
+</h1>
+
+<div class="divider"></div>
+
+<form [formGroup]="rolForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" (ngSubmit)="onSubmit()">
+  <!-- Nombre del rol -->
+  <div>
+    <label class="label"><span class="label-text">Nombre del rol</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="nombrerol"
+      [class.input-error]="rolForm.get('nombrerol')?.invalid && rolForm.get('nombrerol')?.touched"
+      placeholder="Ej: Administrador" />
+    <p class="text-red-500 text-sm"
+      *ngIf="rolForm.get('nombrerol')?.invalid && rolForm.get('nombrerol')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <div>
+    <label class="label"><span class="label-text">Sistema</span></label>
+    <select
+      formControlName="idsistema"
+      class="select select-bordered w-full"
+      [class.select-error]="rolForm.get('idsistema')?.invalid && rolForm.get('idsistema')?.touched"
+    >
+      <option value="" disabled selected>Seleccione un sistema</option>
+      <option
+        *ngFor="let sistema of listaSistemas"
+        [value]="sistema.idsistema"
+      >
+        {{ sistema.nombresistema }}
+      </option>
+    </select>
+
+    <p class="text-red-500 text-sm" *ngIf="rolForm.get('idsistema')?.invalid && rolForm.get('idsistema')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <!-- Botones -->
+  <div class="sm:col-span-2 flex justify-end gap-2 mt-4">
+    <button
+      class="btn btn-success btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg hover:text-white transition-all duration-300"
+      [disabled]="isLoading()">
+      <svg-guardar *ngIf="!rolModel?.idrol || rolModel.idrol === 0"></svg-guardar>
+      <svg-modificar *ngIf="rolModel?.idrol && rolModel.idrol > 0"></svg-modificar>
+
+      <span *ngIf="!isLoading()">
+        {{ rolModel.idrol && rolModel.idrol > 0 ? 'Modificar' : 'Guardar' }}
+      </span>
+
+      <span *ngIf="isLoading()" class="loading loading-spinner loading-sm"></span>
+    </button>
+
+    <button type="button"
+      class="btn btn-error btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg hover:text-white transition-all duration-300"
+      (click)="router.navigate(['/security/rol'])">
+      Volver
+    </button>
+
+    <toast-mensaje-component></toast-mensaje-component>
+  </div>
+</form>

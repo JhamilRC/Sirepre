@@ -1,0 +1,95 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full max-w-full">
+  <div class="card-body p-4">
+    <!-- 🔹 CABECERA -->
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+      <h2 class="card-title text-primary text-lg lg:text-xl">
+        Reporte por operador:
+      </h2>
+
+      <div class="card-title items-center gap-2">
+        <h2 class="text-sm font-semibold">R/C :</h2>
+        <select
+          [value]="selectedEstado()"
+          (change)="onSelectEstado($event)"
+          class="select select-bordered bg-base-100 text-base-content"
+        >
+          <option value="">Seleccione..</option>
+          @for (e of estados; track e.idclasificador_estado) {
+            <option [value]="e.idclasificador_estado">
+              {{ e.idclasificador_estado }}
+            </option>
+          }
+        </select>
+
+        <!-- Checkbox "No se reportó" -->
+        <label class="flex items-center gap-1">
+          <input
+            type="checkbox"
+            [checked]="filtroNoReporto"
+            (change)="onCheckNoReporto($event)"
+            class="checkbox checkbox-primary"
+          />
+          <span class="text-sm">No se reportó</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 🔹 TABLA -->
+    <div class="overflow-x-auto w-full">
+      <table
+        class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat"
+      >
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>Verificaciones</th>
+            <th>Geografía</th>
+            <th>Celular</th>
+            <th>Operador</th>
+            <th>Mesas</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of driveResource.value(); track item.nombreusuario) {
+            <tr
+              class="transition-all duration-200 hover:bg-primary/20 cursor-pointer"
+            >
+              <td [ngClass]="{'text-red-500': (item.EnNoTransmitio) !== 'SI'}">
+                {{ item.EnNoTransmitio }}
+              </td>
+              <td>{{ item.nommun }} - {{ item.nomloc }} - {{ item.nomreci }}</td>
+              <td>{{ item.idtipousuario }}</td>
+              <td>{{ item.nombreusuario }}</td>
+              <td [ngClass]="{'text-red-500': (item.count_estado_1 - item.count_estado_2) !== 0}">
+                {{ item.count_estado_2 }} de {{ item.count_estado_1 }}
+              </td>
+              <td class="text-center">
+                <button
+                  (click)="detalle(item)"
+                  class="btn btn-outline btn-sm border-blue-500 text-blue-500 hover:bg-blue-600 hover:text-white transition-all duration-300"
+                  title="Ver detalle"
+                >
+                  {{ expandedItemId === item.idusuario ? 'Ocultar' : 'Ver detalle' }}
+                </button>
+              </td>
+            </tr>
+
+            <!-- 👇 Fila expandida con animación -->
+            <tr>
+              <td colspan="6" class="p-0 border-none">
+                <div
+                  class="detalle-wrapper"
+                  [class.visible]="expandedItemId === item.idusuario"
+                >
+                  <app-mesatransmision-ver-page
+                    [idusuarioInput]="item.idusuario"
+                  ></app-mesatransmision-ver-page>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

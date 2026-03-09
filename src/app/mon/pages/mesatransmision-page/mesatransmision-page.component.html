@@ -1,0 +1,68 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full max-w-full">
+
+  <div class="card-body p-4">
+
+
+
+
+    <div class="flex justify-between items-center mb-4">
+
+      <h2 class="card-title text-primary text-lg lg:text-xl">
+        Mesas Asignadas
+      </h2>
+      <!-- <button (click)="irANuevoMesatransmision()"
+        class="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg btn-success hover:text-white transition-all duration-300">
+        QR
+      </button> -->
+    </div>
+    <div class="overflow-x-auto w-full">
+      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat ">
+
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>Estado</th>
+            <th>Mesa</th>
+            <th class="text-center">Reportar Mesa</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (mesatransmision of drive_mesa_operador_detaleResource.value(); track
+          mesatransmision.iddrive_mesa_operador_detale) {
+          <tr class="transition-all duration-200 hover:bg-primary/20 ">
+            <td>
+              <ng-container [ngSwitch]="mesatransmision.idestado">
+                <button (click)="confirmarTransmision(mesatransmision)" *ngSwitchCase="'1'"
+                  class="btn btn-sm btn-warning">
+                  Sin confirmar
+                </button>
+                <button *ngSwitchCase="'2'" class="btn btn-sm btn-success">
+                  Confirmado
+                </button>
+                <button (click)="restablecer(mesatransmision)" *ngSwitchCase="'3'" class="btn btn-sm btn-error">
+                  Observado
+                </button>
+                <button *ngSwitchDefault class="btn btn-sm btn-outline">
+                  Desconocido
+                </button>
+              </ng-container>
+            </td>
+            <td>
+              <h2 class="text-xl font-bold">
+                {{ mesatransmision.codigomesa }}</h2>
+            </td>
+            <td class="text-center">
+              <button (click)="editarMesatransmision(mesatransmision)"
+                class="btn btn-error btn-sm border-blue-500 text-white-400 hover:bg-blue-700 hover:text-white transition-all duration-300"
+                title="Editar mesatransmision">
+                <!-- <svg-modificar></svg-modificar> -->
+                Incidencia
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- <toast-mensaje-component></toast-mensaje-component> -->
+</div>

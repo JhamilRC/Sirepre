@@ -1,0 +1,105 @@
+<h1 class="text-2xl font-bold">{{ sistemaModel.nombresistema || 'Nuevo sistema' }}</h1>
+<div class="divider"></div>
+
+<form [formGroup]="sistemaForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" (ngSubmit)="onSubmit()">
+  <!-- Nombresistema -->
+  <div>
+    <label class="label"><span class="label-text">Nombre del sistema</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="nombresistema"
+      [class.input-error]="sistemaForm.get('nombresistema')?.invalid && sistemaForm.get('nombresistema')?.touched"
+      placeholder="Ej: Sistema de Ventas" />
+    <p class="text-red-500 text-sm"
+      *ngIf="sistemaForm.get('nombresistema')?.invalid && sistemaForm.get('nombresistema')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <!-- IP Server -->
+  <div>
+    <label class="label"><span class="label-text">IP del servidor</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="ipserver"
+      [class.input-error]="sistemaForm.get('ipserver')?.invalid && sistemaForm.get('ipserver')?.touched"
+      placeholder="Ej: 192.168.1.1" />
+    <p class="text-red-500 text-sm"
+      *ngIf="sistemaForm.get('ipserver')?.invalid && sistemaForm.get('ipserver')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <!-- Hostname Server -->
+  <div>
+    <label class="label"><span class="label-text">Hostname del servidor</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="hostnameserver"
+      [class.input-error]="sistemaForm.get('hostnameserver')?.invalid && sistemaForm.get('hostnameserver')?.touched"
+      placeholder="Ej: servidor.local" />
+    <p class="text-red-500 text-sm"
+      *ngIf="sistemaForm.get('hostnameserver')?.invalid && sistemaForm.get('hostnameserver')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <!-- URL -->
+  <div>
+    <label class="label"><span class="label-text">URL</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="url"
+      [class.input-error]="sistemaForm.get('url')?.invalid && sistemaForm.get('url')?.touched"
+      placeholder="Ej: https://misistema.com" />
+    <p class="text-red-500 text-sm" *ngIf="sistemaForm.get('url')?.invalid && sistemaForm.get('url')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+  <!-- Imagen (puede ser URL de imagen) -->
+  <div>
+    <label class="label"><span class="label-text">Imagen (URL)</span></label>
+    <input type="text" class="input input-bordered w-full" formControlName="imagen"
+      placeholder="Ej: https://misistema.com/logo.png" />
+
+    <!-- Mostrar preview si hay imagen -->
+    <ng-container *ngIf="sistemaForm.get('imagen')?.value">
+      <img [src]="sistemaForm.get('imagen')?.value" class="mt-2 w-32 h-32 object-cover rounded border"
+        alt="Preview de imagen" />
+    </ng-container>
+  </div>
+
+  <!-- Detalle -->
+  <div class="sm:col-span-2">
+    <label class="label"><span class="label-text">Detalle</span></label>
+    <textarea rows="3" class="textarea textarea-bordered w-full" formControlName="detalle"
+      [class.textarea-error]="sistemaForm.get('detalle')?.invalid && sistemaForm.get('detalle')?.touched"
+      placeholder="Escriba una descripción detallada del sistema..."></textarea>
+    <p class="text-red-500 text-sm" *ngIf="sistemaForm.get('detalle')?.invalid && sistemaForm.get('detalle')?.touched">
+      Campo requerido
+    </p>
+  </div>
+
+
+  <!-- Botones -->
+  <div class="sm:col-span-2 flex justify-end gap-2 mt-4">
+    <button
+    class="btn btn-success btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg hover:text-white transition-all duration-300"
+    [disabled]="isLoading()"
+  >
+    <svg-guardar *ngIf="!sistemaModel?.idsistema || sistemaModel.idsistema === 0"></svg-guardar>
+    <svg-modificar *ngIf="sistemaModel?.idsistema && sistemaModel.idsistema > 0"></svg-modificar>
+
+    <span *ngIf="!isLoading()">
+      {{ sistemaModel.idsistema && sistemaModel.idsistema > 0 ? 'Modificar' : 'Guardar' }}
+    </span>
+
+    <span *ngIf="isLoading()" class="loading loading-spinner loading-sm"></span>
+  </button>
+
+
+    <button type="button"
+      class="btn btn-error btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg hover:text-white transition-all duration-300"
+      (click)="router.navigate(['/security/sistema'])">
+      Volver
+    </button>
+
+
+    <toast-mensaje-component></toast-mensaje-component>
+
+
+  </div>
+</form>

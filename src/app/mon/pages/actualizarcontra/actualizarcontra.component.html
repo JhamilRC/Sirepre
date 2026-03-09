@@ -1,0 +1,65 @@
+<div class="min-h-screen flex items-start justify-center bg-base-200 px-4 pt-16 pb-6">
+  <div class="card w-full max-w-sm sm:max-w-md bg-base-100 shadow-2xl">
+    <div class="card-body">
+      <h2 class="text-2xl font-bold text-center">
+        Cambiar contraseña
+      </h2>
+
+      <p class="text-sm text-center text-gray-500 mb-4">
+        Actualiza tu contraseña para mantener tu cuenta segura
+      </p>
+
+      <form class="flex flex-col gap-4">
+
+        <!-- contraseña actual -->
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Contraseña actual</span>
+          </label>
+
+          <label class="input input-bordered flex items-center gap-2">
+            🔒
+            <input
+              type="password"
+              class="grow"
+              placeholder="Ingresa tu contraseña actual">
+          </label>
+        </div>
+
+        <!-- nueva contraseña -->
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Nueva contraseña</span>
+          </label>
+
+          <label class="input input-bordered flex items-center gap-2">
+            🔑
+            <input
+              type="password"
+              class="grow"
+              placeholder="Ingresa tu nueva contraseña">
+          </label>
+        </div>
+
+        <!-- confirmar -->
+        <div class="form-control">
+          <label class="label">
+            <span class="label-text">Confirmar contraseña</span>
+          </label>
+
+          <label class="input input-bordered flex items-center gap-2">
+            🔑
+            <input
+              type="password"
+              class="grow"
+              placeholder="Confirma tu nueva contraseña">
+          </label>
+        </div>
+
+        <button class="btn btn-secondary mt-4 w-full">
+          Actualizar contraseña
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

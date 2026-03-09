@@ -1,0 +1,29 @@
+<!-- <button class="btn btn-primary mb-4" (click)="startScanner()">
+  Scanear QR
+</button>
+
+<zxing-scanner
+  #scanner
+  [device]="currentDevice"
+  [formats]="allowedFormats"
+  [enable]="scanEnabled"
+  [autostart]="false"
+  (camerasFound)="onCamerasFound($event)"      
+  (permissionResponse)="onPermissionResponse($event)"
+  (scanSuccess)="onScanSuccess($event)">
+</zxing-scanner> -->
+
+<!-- template -->
+<button class="btn btn-primary mb-4" (click)="startScanner()">Scanear QR</button>
+
+<div #scannerContainer class="scanner-container">
+  <zxing-scanner
+    #scanner
+    [device]="currentDevice"
+    [formats]="allowedFormats"
+    [enable]="scanEnabled"
+    [autostart]="true"
+    (scanSuccess)="onScanSuccess($event)">
+  </zxing-scanner>
+  <button class="btn btn-error close-btn" (click)="stopScanner()">Cerrar</button>
+</div>

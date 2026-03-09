@@ -1,0 +1,37 @@
+/* Estilo para label flotante */
+.input.validator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--fallback-bc, #d1d5db);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.input.validator:focus-within {
+  border-color: hsl(var(--p));
+  box-shadow: 0 0 0 2px hsl(var(--p) / 0.3);
+}
+
+.input.validator .placeholder {
+  position: absolute;
+  left: 2.2rem;
+  top: 0.6rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.input.validator input:focus + .placeholder,
+.input.validator textarea:focus + .placeholder,
+.input.validator input:not(:placeholder-shown) + .placeholder,
+.input.validator textarea:not(:placeholder-shown) + .placeholder {
+  top: -0.6rem;
+  left: 2.2rem;
+  background: white;
+  padding: 0 0.25rem;
+  font-size: 0.7rem;
+  color: hsl(var(--p));
+}

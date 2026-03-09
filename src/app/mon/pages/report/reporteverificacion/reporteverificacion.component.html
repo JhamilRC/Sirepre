@@ -1,0 +1,126 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full">
+  <div class="card-header">
+    <h2 class="card-text text-primary text-lg lg:text-xl text-center lg:text-left flex-shrink-0">
+      Reporte de Requisitos
+    </h2>
+  </div>
+  <div class="card-body p-1 space-y-">
+
+
+    <!-- 🔹 FILA PRINCIPAL: TITULO + FILTROS + STATS -->
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+
+
+
+      <!-- FILTROS Y STATS -->
+      <div class="flex flex-col md:flex-row lg:flex-row gap-4 w-full lg:w-auto">
+        <!-- TITULO -->
+
+        <!-- FILTROS -->
+        <div class="flex flex-wrap gap-4 items-center justify-center lg:justify-start">
+          <!-- Requisito -->
+          <div class="flex flex-col gap-1 w-40 sm:w-48 md:w-56">
+            <label class="text-sm font-semibold">Requisito:</label>
+            <select [value]="selectedEstado()" (change)="onSelectRequisito($event)"
+                    class="select select-bordered bg-base-100 text-base-content w-full">
+              <option value="">Seleccione..</option>
+              @for (e of requisitoModel; track e.idrequisito) {
+                <option [value]="e.idrequisito">
+                  {{ e.nombrerequisito }}
+                </option>
+              }
+            </select>
+          </div>
+
+      <!-- Estado -->
+<div class="flex flex-col gap-1 w-32 sm:w-40">
+  <label class="text-sm font-semibold">R/C:</label>
+  <select [value]="selectedEstado()" (change)="onSelectEstado($event)"
+          class="select select-bordered bg-base-100 text-base-content w-full">
+    <option value="">Seleccione..</option>
+    @for (e of estados; track e.idclasificador_estado) {
+      <option [value]="e.idclasificador_estado">
+        {{ e.idclasificador_estado }}
+      </option>
+    }
+  </select>
+</div>
+
+
+          <!-- Checkbox -->
+          <!-- <label class="flex items-center gap-2">
+            <input type="checkbox" [checked]="filtroNoReporto" (change)="onCheckNoReporto($event)"
+              class="checkbox checkbox-primary" />
+            <span class="text-sm font-semibold">SI / NO</span>
+          </label> -->
+        </div>
+
+        <!-- STATS -->
+        <div class="flex flex-col md:flex-row lg:flex-row gap-4 mt-2 md:mt-0">
+          <!-- Confirmados -->
+          <div class="stat place-items-center relative group cursor-pointer bg-base-100 shadow p-4 rounded-lg">
+            <div class="stat-title text-sm text-gray-500">Requisitos Confirmados</div>
+            <div class="stat-value text-primary text-xl font-semibold">{{ totalConfirmados }}</div>
+            <div class="stat-desc text-gray-400 text-xs">Procesados correctamente</div>
+
+            <!-- Tooltip flotante -->
+            <div
+              class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-64 p-4 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
+              <app-donut-chart [confirmados]="totalConfirmados" [pendientes]="totalPendientes"></app-donut-chart>
+            </div>
+          </div>
+
+          <!-- Pendientes -->
+          <div class="stat place-items-center relative group cursor-pointer bg-base-100 shadow p-4 rounded-lg">
+            <div class="stat-title text-sm text-gray-500">Requisitos Pendientes</div>
+            <div class="stat-value text-warning text-xl font-semibold">{{ totalPendientes }}</div>
+            <div class="stat-desc text-gray-400 text-xs">Aún sin confirmar</div>
+
+            <!-- Tooltip flotante -->
+            <div
+              class="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-64 p-4 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
+              <app-donut-chart [confirmados]="totalConfirmados" [pendientes]="totalPendientes"></app-donut-chart>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 🔹 TABLA DE DATOS -->
+    <div class="overflow-x-auto w-full">
+      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat">
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>Requisito</th>
+            <th>Geografía</th>
+            <th>Celular</th>
+            <th>Operador</th>
+            <th>Confirmado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of driveResource.value(); track item.nombreusuario) {
+          <tr class="transition-all duration-200 hover:bg-primary/20 cursor-pointer">
+            <td>
+              <span [ngClass]="getBadgeClass(item.idestado)">
+                {{ item.nombrerequisito }}
+              </span>
+            </td>
+            <td>{{ item.nommun }} - {{ item.nomloc }} - {{ item.nomreci }}</td>
+            <td>{{ item.idtipousuario }}</td>
+            <td>{{ item.nombreusuario }}</td>
+            <td>
+              <span [ngClass]="getBadgeClass(item.idestado)">
+                {{ getBadgeText(item.idestado) }}
+              </span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<!-- <form [formGroup]="miForm" (ngSubmit)="onSubmit()">
+  <label>Código de Mesa:</label>
+  <input type="number" formControlName="codigoMesa" />
+  <button type="submit">Cargar Mesa</button>
+</form> -->
+
+<form [formGroup]="mesatransmisionForm" class="space-y-3">
+  <!-- Código + Cargar -->
+  <!-- <div class="flex flex-col sm:flex-row items-end gap-4">
+    
+    <div class="flex-1">
+      
+      
+      <label class="label">
+        <span class="label-text font-semibold">Código de Mesa</span>
+      </label>
+      <input type="number" formControlName="codigo_mesa" placeholder="700001"
+        class="input input-bordered bg-base-100 text-base-content w-full" />
+    </div>
+    <button type="button" class="btn btn-outline btn-primary" (click)="cargarMesa()">
+      Cargar Mesa
+    </button>
+    <div class="flex-1"><app-qr-scanner></app-qr-scanner></div>
+      
+    
+  </div> -->
+  <app-mesa-oficial-component [codigomesa]="mesaId()"></app-mesa-oficial-component>
+  <!-- Estado + Original/Copia -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="label">
+        <span class="label-text font-semibold">Estado</span>
+      </label>
+      <!-- <select formControlName="idestadomesatransmision"
+        class="select select-bordered bg-base-200 text-base-content w-full">
+        <option value="0">Seleccione estado</option>
+        <option value="1">Pendiente</option>
+        <option value="2">Transmitido</option>
+        <option value="3">Error</option>
+      </select> -->
+      <select formControlName="idestadomesatransmision"
+        class="select select-bordered bg-base-200 text-base-content w-full">
+        <option value="">Seleccione estado</option>
+        @for (e of estados; track e.idclasificador_estado) {
+        <option [value]="e.idclasificador_estado">
+          {{ e.nombreestado }}
+        </option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="label">
+        <span class="label-text font-semibold">Original / Copia</span>
+      </label>
+      <select formControlName="original" class="select select-bordered bg-base-200 text-base-content w-full">
+       <option value="">Seleccione...</option>
+        @for (e of estadosOriginal; track e.idclasificador_estado) {
+        <option [value]="e.idclasificador_estado">
+          {{ e.nombreestado }}
+        </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Causal de No Transmisión -->
+  <div>
+    <label class="label">
+      <span class="label-text font-semibold">Causal de No Transmisión</span>
+    </label>
+    <select formControlName="idcausalnotransmision" class="select select-bordered bg-base-200 text-base-content w-full">
+      <option value="">Seleccione...</option>
+        @for (e of estadosCausal; track e.idclasificador_estado) {
+        <option [value]="e.idclasificador_estado">
+          {{ e.nombreestado }}
+        </option>
+        }
+    </select>
+  </div>
+
+  <!-- Observaciones -->
+  <div>
+    <label class="label">
+      <span class="label-text font-semibold">Observaciones</span>
+    </label>
+    <textarea formControlName="observaciones" rows="2" placeholder="Escribe aquí tus observaciones…"
+      class="textarea textarea-bordered bg-base-200 text-base-content w-full"></textarea>
+  </div>
+
+  <!-- Botones -->
+  <div class="flex justify-end gap-3 mt-4">
+    <button type="button" class="btn btn-primary" (click)="guardar()">
+      Guardar
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancelar()">
+      Cancelar
+    </button>
+  </div>
+</form>

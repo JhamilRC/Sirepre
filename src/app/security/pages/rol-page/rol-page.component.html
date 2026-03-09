@@ -1,0 +1,60 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full max-w-full">
+  <div class="card-body p-4">
+    <div class="flex justify-between items-center mb-4">
+      <!-- Título izquierdo -->
+      <h2 class="card-title text-primary text-lg lg:text-xl">
+        Lista de Roles
+      </h2>
+
+      <!-- Grupo central (label + combo) -->
+      <div class="flex items-center gap-2 justify-center">
+        <span class="text-primary text-lg lg:text-xl">Sistema:</span>
+        <select class="select select-bordered select-sm flex-1 h-10" [(ngModel)]="selectedSistemaId">
+          <option [ngValue]="null" disabled selected>Seleccionar Rol</option>
+          @for (sistema of sistemalistaResource.value(); track sistema.idsistema) {
+          <option [ngValue]="sistema.idsistema">
+            {{ sistema.nombresistema }}
+          </option>
+          }
+        </select>
+      </div>
+
+      <!-- Botón derecho -->
+      <button (click)="irANuevoRol()"
+        class="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg btn-success hover:text-white transition-all duration-300">
+        Nuevo
+      </button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="overflow-x-auto w-full">
+      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat ">
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>ID</th>
+            <th>Nombre del Rol</th>
+            <th>ID Sistema</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rol of rollistaResource.value(); track rol.idrol) {
+          <tr class="transition-all duration-200 hover:bg-primary/20 ">
+            <td>{{ rol.idrol }}</td>
+            <td>{{ rol.nombrerol }}</td>
+            <td>{{ rol.idsistema }}</td>
+            <td class="text-center">
+              <button (click)="editarRol(rol)"
+                class="btn btn-outline btn-sm border-blue-500 text-blue-400 hover:bg-blue-700 hover:text-white transition-all duration-300"
+                title="Editar rol">
+                <svg-modificar></svg-modificar>
+                Editar
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

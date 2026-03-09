@@ -1,0 +1,59 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full max-w-full">
+  <div class="card-body p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="card-title text-primary text-lg lg:text-xl">
+        Checklist de verificación
+      </h2>
+      <!-- <button (click)="irANuevoRequisitousuario()"
+        class="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg btn-success hover:text-white transition-all duration-300">
+        Nuevo
+      </button> -->
+    </div>
+
+    <div class="overflow-x-auto w-full">
+      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat ">
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>Estado</th>
+            <th>Requisito</th>
+            <!-- <th class="text-center">Acciones</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          @for (requisitousuario of requisitousuariolistaResource.value(); track requisitousuario.idrequisitousuario) {
+          <tr class="transition-all duration-200 hover:bg-primary/20 ">
+            <td>
+              <ng-container [ngSwitch]="requisitousuario.idestado">
+                <button (click)="confirmarRequisitousuario(requisitousuario)"  *ngSwitchCase="'1'"
+                  class="btn btn-sm btn-warning">
+                  Sin confirmar
+                </button>
+                <button *ngSwitchCase="'2'" class="btn btn-sm btn-success">
+                  Confirmado
+                </button>
+                <button *ngSwitchDefault class="btn btn-sm btn- outline">
+                  Desconocido
+                </button>
+              </ng-container>
+            </td>
+
+            <td>
+              <h2 class="text-xl font-bold">
+                {{requisitousuario.orden}}.-{{ requisitousuario.nombrerequisito }}</h2>
+            </td>
+            <!-- <td class="text-center">
+              <button (click)="confirmarRequisitousuario(requisitousuario)"
+                class="btn btn-outline btn-sm border-blue-500 text-blue-400 hover:bg-blue-700 hover:text-white transition-all duration-300"
+                title="Editar requisitousuario">
+                <svg-modificar></svg-modificar>
+                Confirmar
+              </button>
+            </td> -->
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <toast-mensaje-component></toast-mensaje-component>
+</div>

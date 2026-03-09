@@ -1,0 +1,44 @@
+<div class="card bg-primary/10 shadow-md border border-primary/30 w-full max-w-full">
+
+  <div class="card-body p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="card-title text-primary text-lg lg:text-xl">
+        Lista de Sistemas
+      </h2>
+      <button (click)="irANuevoSistema()"
+        class="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg xl:btn-lg btn-success hover:text-white transition-all duration-300">
+        Nuevo
+      </button>
+    </div>
+
+    <div class="overflow-x-auto w-full">
+      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat ">
+        <thead class="bg-base-200 text-base font-semibold">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (sis of sistemalistaResource.value(); track sis.idsistema) {
+          <tr class="transition-all duration-200 hover:bg-primary/20 ">
+            <td>{{ sis.idsistema }}</td>
+            <td>{{ sis.nombresistema }}</td>
+            <td class="text-center">
+              <button (click)="editarSistema(sis)"
+                class="btn btn-outline btn-sm border-blue-500 text-blue-400 hover:bg-blue-700 hover:text-white transition-all duration-300"
+
+                title="Editar sistema"
+              >
+              <svg-modificar></svg-modificar>
+                 Editar
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
