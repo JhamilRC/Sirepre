@@ -16,53 +16,73 @@
       </button> -->
     </div>
     <div class="overflow-x-auto w-full">
-      <table class="table table-zebra table-sm bg-base-100 w-full min-w-[300px] rounded-lg font-montserrat ">
+      <table class="table table-zebra table-sm lg:table-md bg-base-100 w-full rounded-lg font-montserrat">
 
-        <thead class="bg-base-200 text-base font-semibold">
+        <thead class="bg-base-200 text-sm lg:text-base font-semibold">
           <tr>
-            <th>Estado</th>
+            <th class="w-[160px]">Estado</th>
             <th>Mesa</th>
-            <th class="text-center">Reportar Mesa</th>
+            <th class="text-center w-[150px]">Incidencia</th>
           </tr>
         </thead>
+
         <tbody>
           @for (mesatransmision of drive_mesa_operador_detaleResource.value(); track
           mesatransmision.iddrive_mesa_operador_detale) {
-          <tr class="transition-all duration-200 hover:bg-primary/20 ">
+
+          <tr class="transition-all duration-200 hover:bg-primary/20">
+
+            <!-- ESTADO -->
             <td>
               <ng-container [ngSwitch]="mesatransmision.idestado">
-                <button (click)="confirmarTransmision(mesatransmision)" *ngSwitchCase="'1'"
-                  class="btn btn-sm btn-warning">
-                  Sin confirmar
-                </button>
-                <button *ngSwitchCase="'2'" class="btn btn-sm btn-success">
-                  Confirmado
-                </button>
-                <button (click)="restablecer(mesatransmision)" *ngSwitchCase="'3'" class="btn btn-sm btn-error">
-                  Observado
-                </button>
-                <button *ngSwitchDefault class="btn btn-sm btn-outline">
-                  Desconocido
-                </button>
+
+                <span *ngSwitchCase="'1'" class="badge badge-primary badge-sm lg:badge-md">
+                  Sin transmitir
+                </span>
+
+                <span *ngSwitchCase="'2'" class="badge badge-warning badge-sm lg:badge-md">
+                  Transmitido
+                </span>
+
+                <span *ngSwitchCase="'3'" class="badge badge-error badge-sm lg:badge-md">
+                  Error imagen
+                </span>
+
+                <span *ngSwitchCase="'4'" class="badge badge-success badge-sm lg:badge-md">
+                  Aceptado
+                </span>
+
+                <span *ngSwitchDefault class="badge badge-neutral badge-sm lg:badge-md">
+                  Sin asignación
+                </span>
+
               </ng-container>
             </td>
+
+            <!-- MESA -->
             <td>
-              <h2 class="text-xl font-bold">
-                {{ mesatransmision.codigomesa }}</h2>
+              <span class="font-bold text-base lg:text-lg">
+                {{ mesatransmision.codigomesa }}
+              </span>
             </td>
+
+            <!-- INCIDENCIA -->
             <td class="text-center">
               <button (click)="editarMesatransmision(mesatransmision)"
-                class="btn btn-error btn-sm border-blue-500 text-white-400 hover:bg-blue-700 hover:text-white transition-all duration-300"
-                title="Editar mesatransmision">
-                <!-- <svg-modificar></svg-modificar> -->
+                class="btn btn-error btn-xs lg:btn-sm text-white">
                 Incidencia
               </button>
             </td>
+
           </tr>
+
           }
         </tbody>
+
       </table>
     </div>
+
+
   </div>
   <!-- <toast-mensaje-component></toast-mensaje-component> -->
 </div>
